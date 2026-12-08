@@ -106,8 +106,8 @@ ol.steps li { margin-bottom: 10px; }
 ul.tight { padding-left: 20px; margin: 0 0 14px; }
 ul.tight li { margin-bottom: 5px; }
 .open { border-top: 1px solid var(--rule); padding: 16px 0 6px; }
-.open h4 { margin-top: 0; font-style: normal; }
-.open h4 span { color: var(--muted); font-weight: 400; margin-right: 8px; }
+.open h3 { margin-top: 0; font-style: normal; }
+.open h3 span { color: var(--muted); font-weight: 400; margin-right: 8px; }
 .open dl { display: grid; grid-template-columns: 112px 1fr; gap: 4px 14px; margin: 8px 0 10px; font-size: 16px; }
 .open dt { color: var(--muted); font-style: italic; }
 .open dd { margin: 0; }
@@ -141,7 +141,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
 </head>
 <body>
 <main>
-  <div class="meta"><span>Research note · draft · November 2026</span><button id="theme" type="button">Dark / light</button></div>
+  <div class="meta"><span>Research note · December 2026</span><button id="theme" type="button">Dark / light</button></div>
   <h1>Replacing expert judgment with lab data: a re-analysis of the Unnao industrial wastewater ranking</h1>
   <p class="byline">Re-analysis of Srinivas &amp; Singh (2018)<sup><a href="#r1">1</a></sup> · code and data: <a href="https://github.com/plasmaDestroyer/wq-predict">github.com/plasmaDestroyer/wq-predict</a></p>
 
@@ -169,7 +169,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
     <h2 class="ch"><span>2</span>Paper method</h2>
     <h3 id="paper-1"><span>2.1</span>What the paper does</h3>
     <p>The study ranks 33 sources (tanneries, two common effluent treatment plants, drains, textile, meat, paper and other plants) in four industrial areas near Unnao. Three experts, from a pollution control board, an impact-assessment practice and a research institute, judged each source from the 2012 lab tables. The output is a score from 0 to 1 per source, relative within its area; a low score means more polluting (Table 10 of the paper).</p>
-    <h4 id="paper-2"><span>2.2</span>Steps</h4>
+    <h3 id="paper-2"><span>2.2</span>Steps</h3>
     <ol class="steps">
       <li><b>Ratings.</b> Each expert rates the importance of each criterion and the performance of each source on each criterion on a five-level scale (1, 3, 5, 7, 9).</li>
       <li><b>Pairwise matrices.</b> Every pair of sources is compared. Equal ratings give 1; a gap of <i>k</i> levels gives 2<i>k</i>+1 (3, 5, 7, 9); the reverse direction gets the reciprocal. I confirmed this rule from the paper's Tables 6 and 7.</li>
@@ -192,10 +192,10 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
         <tr><td>C10</td><td>Harmful impact on public health</td><td class="n">0.235</td></tr>
       </tbody>
     </table></div>
-    <h4 id="paper-3"><span>2.3</span>Reproduction</h4>
+    <h3 id="paper-3"><span>2.3</span>Reproduction</h3>
     <p>All 33 final scores of the paper's Table 10 follow from its printed weights to within 0.001; the weights add up to 1.08, not 1. The fuzzy weights of Table 8 follow from Table 7.</p>
     <p class="side">Side note: the paper prints the experts' source ratings for only one criterion in one area (C3, Site-2), so the fuzzy step itself cannot be re-run.</p>
-    <h4 id="paper-4"><span>2.4</span>What this work replaces</h4>
+    <h3 id="paper-4"><span>2.4</span>What this work replaces</h3>
     <p>The expert <i>rating of each source</i> (the performance part of step 1). The paper's criteria and the within-area ranking are kept, so the results can be compared one to one.</p>
   </section>
 
@@ -219,7 +219,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
         <tr><td>Bore wells with GPS and basic chemistry</td><td class="n">10</td><td>Dwivedi &amp; Vankar<sup><a href="#r4">4</a></sup></td></tr>
       </tbody>
     </table></div>
-    <h4 id="data-2"><span>3.2</span>Coverage and gaps</h4>
+    <h3 id="data-2"><span>3.2</span>Coverage and gaps</h3>
     <ul class="tight">
       <li>Panels differ: sources were tested for 1 to 17 parameters. No parameter was tested at all 33; BOD at 32, pH at 29, chromium at 28, COD at 22. Drains were tested for a median of 17 parameters, meat plants for 1.5.</li>
       <li>Only 18 of 33 sources were sampled before the monsoon, so C3 is missing for 15.</li>
@@ -228,7 +228,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
       <li>Upstream and downstream samples exist only along the Loni drain (3 sources).</li>
       <li>Not-detected values carry no detection limit; they count as a pass.</li>
     </ul>
-    <h4 id="data-3"><span>3.3</span>Corrections to the paper</h4>
+    <h3 id="data-3"><span>3.3</span>Corrections to the paper</h3>
     <ul class="tight">
       <li>The "TDS 145" of Sadaf Enterprises is TSS 145 in the report (Table 7.8).</li>
       <li>The ACI Oils outlet BOD is 157, not 150 (Table 7.24).</li>
@@ -261,17 +261,17 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
     </table></div>
     <p class="side">Notation, for one source: <i>p</i> = pollutant; <i>e</i> = one sampling round; <i>E</i> = its rounds (pre-monsoon for C3/C6, post-monsoon for C4/C7, all for C10); <i>P<sub>e</sub></i> = pollutants tested in round <i>e</i>; <i>I<sub>p</sub></i>, <i>O<sub>p</sub></i> = inlet and outlet concentration; <i>L<sub>p</sub></i> = limit printed in the report (CPCB where none); <i>Q</i> = discharge flow (MLD); <i>t<sub>p</sub></i> = toxicity factor (3 for Cr, As, Pb, Cd; 2 for F, Ni; 1 for others); 𝟙[·] = 1 if true, else 0; <i>U<sub>p</sub></i>, <i>D<sub>p</sub></i> = upstream and downstream concentration; rank<sub><i>p</i></sub> = percentile among sources for that pollutant; Λ<sub>loc</sub> = summed C6/C7 load of the plants in the source's locality; <i>ĝ</i> = groundwater model. For pH, a result counts as over the limit when it is outside 5.5–9.0; not detected counts as a pass. C2 leaves out pH. C5 is a placeholder class I assigned.</p>
 
-    <h4 id="methods-2"><span>4.2</span>A. Learning the expert scores</h4>
+    <h3 id="methods-2"><span>4.2</span>A. Learning the expert scores</h3>
     <p>A regression model learns the paper's scores from the criteria. The experts supply the training labels, so I need them only once. I divide each score by the mean score of its area. That mean comes from the training sources only, so a held-out source's own score never enters its target. I compared twelve scikit-learn regressors by leave-one-out cross-validation: linear, penalised linear, PLS, nearest neighbours, SVR, tree ensembles and Gaussian process. A nested test, with model choice inside each fold, estimates the procedure without selection bias.</p>
 
-    <h4 id="methods-3"><span>4.3</span>B. Computing the criteria</h4>
+    <h3 id="methods-3"><span>4.3</span>B. Computing the criteria</h3>
     <p>Within each area, I rank sources for every criterion. Worse sources rank lower. I stretch the measured ranks onto the full scale so their mean sits at the neutral middle. Missing values count as neutral, as does a criterion measured for fewer than two sources in an area. I scale ranks to sum to 1 per area, which gives the shape of the paper's local weights, then add the ranks with fixed weights: equal, CRITIC, or the paper's own. CRITIC weights come from the spread and correlation of the data. The paper's weights serve as a reference only. No expert rates a source. Each rank can be traced back to measurements.</p>
     <p>B keeps only criteria measured for at least 10 of the 33 sources: C1–C5 and C10. River impact (C6, C7) needs upstream and downstream samples, which exist for 3 sources only; groundwater impact (C8, C9) needs wells tied to single plants, which do not exist. Both are left out of B.</p>
 
-    <h4 id="methods-4"><span>4.4</span>C. Adding river and groundwater</h4>
+    <h3 id="methods-4"><span>4.4</span>C. Adding river and groundwater</h3>
     <p>Method C follows B and adds the limit-weighted river load (C6, C7) and a groundwater model (C8, C9). The model predicts a well contamination index (fluoride and TDS against drinking-water limits) from the industrial load of the well's locality. I test it leave-one-locality-out, with nested model choice. A drain-to-river concentration ratio appears only as a labelled scenario: it is not a measured delivered fraction. Load stands in for river impact because what a plant sends out reaches the drain and then the Ganga; it overlaps with flow (C1) and excess (C10), so it adds little to B. The groundwater model also uses well depth, season and survey, leaves drains out to avoid counting the same effluent twice, and treats villages far from industry as background. It likely fails because wells are located only by village, groundwater moves slowly, and some contamination is natural.</p>
 
-    <h4 id="methods-5"><span>4.5</span>Evaluation</h4>
+    <h3 id="methods-5"><span>4.5</span>Evaluation</h3>
     <p>The paper ranks sources only within areas. I therefore measure agreement as the Spearman ρ between a method's scores and the paper's scores in each of the four areas, then average the four values. I also record whether the most-polluting source matches; tied sources count as a set, so a method that scores every source the same would also match. I use this count only beside ρ. I compute standard indices (Nemerow, HPI, excess × flow, TOPSIS) using the definitions in <code>method_b_compute.ipynb</code>.</p>
     <p>Two further machine-learning checks test the panel-size effect. First, I estimate untested outlet values with four methods (overall median, industry-type median, k-nearest neighbours, iterative Bayesian ridge), test them by hiding a random 20% of the measured values 50 times, and re-score B on a complete panel (<code>ml_impute.ipynb</code>). Second, I group sources by their exceedance profile with k-means and principal components, with no labels, and compare the groups with the expert scores (<code>ml_cluster.ipynb</code>).</p>
   </section>
@@ -312,10 +312,10 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
       <svg viewBox="0 0 740 286" role="img" aria-label="Expert rank against method rank, one panel per method"><rect x="26" y="30.0" width="208.0" height="208.0" fill="none" stroke="var(--rule)"/><line x1="34" y1="230" x2="226.0" y2="38.0" stroke="var(--muted)" stroke-dasharray="3 3"/><text x="34" y="14" font-size="13" font-weight="600">A</text><text x="50" y="14" font-size="12" fill="var(--muted)">ρ 0.71</text><text x="34.0" y="244" text-anchor="middle" font-size="10.5" fill="var(--muted)">1</text><text x="28" y="234.0" text-anchor="end" font-size="10.5" fill="var(--muted)">1</text><text x="130.0" y="244" text-anchor="middle" font-size="10.5" fill="var(--muted)">5</text><text x="28" y="138.0" text-anchor="end" font-size="10.5" fill="var(--muted)">5</text><text x="226.0" y="244" text-anchor="middle" font-size="10.5" fill="var(--muted)">9</text><text x="28" y="42.0" text-anchor="end" font-size="10.5" fill="var(--muted)">9</text><path d="M34.0,201.2 L38.5,209.4 L29.5,209.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M154.0,105.2 L158.5,113.4 L149.5,113.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M58.0,177.2 L62.5,185.4 L53.5,185.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M202.0,57.2 L206.5,65.4 L197.5,65.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M178.0,81.2 L182.5,89.4 L173.5,89.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M130.0,153.2 L134.5,161.4 L125.5,161.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M106.0,225.2 L110.5,233.4 L101.5,233.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M82.0,129.2 L86.5,137.4 L77.5,137.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M34.0,153.0 L38.5,158.0 L34.0,163.0 L29.5,158.0 z" fill="var(--ink)"/><path d="M58.0,225.0 L62.5,230.0 L58.0,235.0 L53.5,230.0 z" fill="var(--ink)"/><path d="M130.0,201.0 L134.5,206.0 L130.0,211.0 L125.5,206.0 z" fill="var(--ink)"/><path d="M183.0,81.0 L187.5,86.0 L183.0,91.0 L178.5,86.0 z" fill="var(--ink)"/><path d="M106.0,129.0 L110.5,134.0 L106.0,139.0 L101.5,134.0 z" fill="var(--ink)"/><path d="M154.0,177.0 L158.5,182.0 L154.0,187.0 L149.5,182.0 z" fill="var(--ink)"/><path d="M82.0,105.0 L86.5,110.0 L82.0,115.0 L77.5,110.0 z" fill="var(--ink)"/><circle cx="154.0" cy="134.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="82.0" cy="182.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="58.0" cy="158.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="34.0" cy="230.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="130.0" cy="86.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="202.0" cy="38.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="106.0" cy="206.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="197.0" cy="62.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="178.0" cy="110.0" r="4" fill="var(--ink)" fill-opacity=".55"/><rect x="35.4" y="202.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="174.4" y="58.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="126.4" y="106.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="59.4" y="178.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="78.4" y="154.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="107.4" y="226.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="193.4" y="34.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="222.4" y="82.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="155.4" y="130.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="276" y="30.0" width="208.0" height="208.0" fill="none" stroke="var(--rule)"/><line x1="284" y1="230" x2="476.0" y2="38.0" stroke="var(--muted)" stroke-dasharray="3 3"/><text x="284" y="14" font-size="13" font-weight="600">B</text><text x="300" y="14" font-size="12" fill="var(--muted)">ρ 0.74</text><text x="284.0" y="244" text-anchor="middle" font-size="10.5" fill="var(--muted)">1</text><text x="278" y="234.0" text-anchor="end" font-size="10.5" fill="var(--muted)">1</text><text x="380.0" y="244" text-anchor="middle" font-size="10.5" fill="var(--muted)">5</text><text x="278" y="138.0" text-anchor="end" font-size="10.5" fill="var(--muted)">5</text><text x="476.0" y="244" text-anchor="middle" font-size="10.5" fill="var(--muted)">9</text><text x="278" y="42.0" text-anchor="end" font-size="10.5" fill="var(--muted)">9</text><path d="M284.0,201.2 L288.5,209.4 L279.5,209.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M404.0,129.2 L408.5,137.4 L399.5,137.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M308.0,177.2 L312.5,185.4 L303.5,185.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M452.0,57.2 L456.5,65.4 L447.5,65.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M428.0,81.2 L432.5,89.4 L423.5,89.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M380.0,105.2 L384.5,113.4 L375.5,113.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M356.0,225.2 L360.5,233.4 L351.5,233.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M332.0,153.2 L336.5,161.4 L327.5,161.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M289.0,201.0 L293.5,206.0 L289.0,211.0 L284.5,206.0 z" fill="var(--ink)"/><path d="M308.0,225.0 L312.5,230.0 L308.0,235.0 L303.5,230.0 z" fill="var(--ink)"/><path d="M380.0,129.0 L384.5,134.0 L380.0,139.0 L375.5,134.0 z" fill="var(--ink)"/><path d="M433.0,81.0 L437.5,86.0 L433.0,91.0 L428.5,86.0 z" fill="var(--ink)"/><path d="M356.0,105.0 L360.5,110.0 L356.0,115.0 L351.5,110.0 z" fill="var(--ink)"/><path d="M404.0,177.0 L408.5,182.0 L404.0,187.0 L399.5,182.0 z" fill="var(--ink)"/><path d="M337.0,153.0 L341.5,158.0 L337.0,163.0 L332.5,158.0 z" fill="var(--ink)"/><circle cx="404.0" cy="158.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="332.0" cy="206.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="313.0" cy="182.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="284.0" cy="230.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="385.0" cy="110.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="452.0" cy="86.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="356.0" cy="134.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="452.0" cy="38.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="428.0" cy="62.0" r="4" fill="var(--ink)" fill-opacity=".55"/><rect x="290.4" y="202.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="434.4" y="82.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="381.4" y="130.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="304.4" y="154.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="328.4" y="58.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="357.4" y="226.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="443.4" y="34.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="472.4" y="106.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="405.4" y="178.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="526" y="30.0" width="208.0" height="208.0" fill="none" stroke="var(--rule)"/><line x1="534" y1="230" x2="726.0" y2="38.0" stroke="var(--muted)" stroke-dasharray="3 3"/><text x="534" y="14" font-size="13" font-weight="600">C</text><text x="550" y="14" font-size="12" fill="var(--muted)">ρ 0.75</text><text x="534.0" y="244" text-anchor="middle" font-size="10.5" fill="var(--muted)">1</text><text x="528" y="234.0" text-anchor="end" font-size="10.5" fill="var(--muted)">1</text><text x="630.0" y="244" text-anchor="middle" font-size="10.5" fill="var(--muted)">5</text><text x="528" y="138.0" text-anchor="end" font-size="10.5" fill="var(--muted)">5</text><text x="726.0" y="244" text-anchor="middle" font-size="10.5" fill="var(--muted)">9</text><text x="528" y="42.0" text-anchor="end" font-size="10.5" fill="var(--muted)">9</text><path d="M534.0,225.2 L538.5,233.4 L529.5,233.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M654.0,177.2 L658.5,185.4 L649.5,185.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M558.0,129.2 L562.5,137.4 L553.5,137.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M702.0,57.2 L706.5,65.4 L697.5,65.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M678.0,81.2 L682.5,89.4 L673.5,89.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M630.0,105.2 L634.5,113.4 L625.5,113.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M606.0,201.2 L610.5,209.4 L601.5,209.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M582.0,153.2 L586.5,161.4 L577.5,161.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M534.0,201.0 L538.5,206.0 L534.0,211.0 L529.5,206.0 z" fill="var(--ink)"/><path d="M558.0,225.0 L562.5,230.0 L558.0,235.0 L553.5,230.0 z" fill="var(--ink)"/><path d="M630.0,129.0 L634.5,134.0 L630.0,139.0 L625.5,134.0 z" fill="var(--ink)"/><path d="M683.0,81.0 L687.5,86.0 L683.0,91.0 L678.5,86.0 z" fill="var(--ink)"/><path d="M606.0,105.0 L610.5,110.0 L606.0,115.0 L601.5,110.0 z" fill="var(--ink)"/><path d="M659.0,177.0 L663.5,182.0 L659.0,187.0 L654.5,182.0 z" fill="var(--ink)"/><path d="M587.0,153.0 L591.5,158.0 L587.0,163.0 L582.5,158.0 z" fill="var(--ink)"/><circle cx="654.0" cy="158.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="582.0" cy="206.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="558.0" cy="182.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="539.0" cy="230.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="635.0" cy="110.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="697.0" cy="62.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="606.0" cy="134.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="702.0" cy="38.0" r="4" fill="var(--ink)" fill-opacity=".55"/><circle cx="688.0" cy="86.0" r="4" fill="var(--ink)" fill-opacity=".55"/><rect x="535.4" y="202.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="674.4" y="106.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="631.4" y="130.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="554.4" y="154.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="578.4" y="82.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="602.4" y="226.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="693.4" y="34.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="722.4" y="58.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="660.4" y="178.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><text x="370.0" y="258" text-anchor="middle" font-size="11.5" fill="var(--muted)">x: expert rank within area (1 = most polluting) · y: method rank · dashed line = same order</text><circle cx="150" cy="276" r="4" fill="var(--ink)" fill-opacity=".55"/><text x="159" y="280" font-size="11.5">Site-1 &amp; Banthar</text><rect x="276.4" y="272.4" width="7.2" height="7.2" fill="none" stroke="var(--ink)" stroke-width="1.3"/><text x="289" y="280" font-size="11.5">Site-2</text><path d="M410,271.2 L414.5,279.4 L405.5,279.4 z" fill="none" stroke="var(--ink)" stroke-width="1.3"/><text x="419" y="280" font-size="11.5">Magarwara-I</text><path d="M540,271 L544.5,276 L540,281 L535.5,276 z" fill="var(--ink)"/><text x="549" y="280" font-size="11.5">Magarwara-II</text></svg>
     </figure>
 
-    <h4 id="results-2"><span>5.2</span>Choosing the model (method A)</h4>
+    <h3 id="results-2"><span>5.2</span>Choosing the model (method A)</h3>
     <p>Two-component partial least squares gave the lowest leave-one-out error: MAE 0.223 on the area-normalised score. PLS, Huber and ridge regression came first; the tree ensembles did worse. The nested estimate, with the model chosen again inside each fold, is ρ 0.577 (MAE 0.238). PLS was selected in 25 of 33 folds, SVR in 5. The model relies mostly on C10 and C4.</p>
 
-    <h4 id="results-3"><span>5.3</span>Sensitivity checks (method B)</h4>
+    <h3 id="results-3"><span>5.3</span>Sensitivity checks (method B)</h3>
     <ul class="tight">
       <li>Weights: 2,000 random weightings give a median ρ of 0.65 (5–95%: 0.37–0.79). Equal weights (0.74) and the paper's weights (0.73) both sit near the top. The weights matter less than the measurements.</li>
       <li>Single criteria: C4 alone gives ρ 0.74, C10 alone 0.57 and C1 alone 0.39.</li>
@@ -323,7 +323,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
       <li>Same sources: on the 25 sources that excess × flow can score, B gives ρ 0.69 and excess × flow 0.71.</li>
     </ul>
 
-    <h4 id="results-4"><span>5.4</span>Panel size</h4>
+    <h3 id="results-4"><span>5.4</span>Panel size</h3>
     <p>Each source was tested for between 1 and 17 parameters. I checked the effect four ways: common panels, the experts' own scores, machine-learning gap filling and unsupervised grouping (<code>method_b_compute.ipynb</code> section 5b, <code>ml_impute.ipynb</code>, <code>ml_cluster.ipynb</code>):</p>
     <div class="tbl"><table>
       <caption><b>Table R2.</b> Agreement when the panel is controlled.</caption>
@@ -354,7 +354,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
       <svg viewBox="0 0 760 300" role="img" aria-label="Overall exceedance (PC1) against expert score per source"><line x1="50" x2="740" y1="250.0" y2="250.0" stroke="var(--rule)"/><text x="44" y="254.0" text-anchor="end" font-size="11" fill="var(--muted)">0</text><line x1="50" x2="740" y1="195.5" y2="195.5" stroke="var(--rule)"/><text x="44" y="199.5" text-anchor="end" font-size="11" fill="var(--muted)">0.5</text><line x1="50" x2="740" y1="140.9" y2="140.9" stroke="var(--rule)"/><text x="44" y="144.9" text-anchor="end" font-size="11" fill="var(--muted)">1</text><line x1="50" x2="740" y1="86.4" y2="86.4" stroke="var(--rule)"/><text x="44" y="90.4" text-anchor="end" font-size="11" fill="var(--muted)">1.5</text><line x1="50" x2="740" y1="31.9" y2="31.9" stroke="var(--rule)"/><text x="44" y="35.9" text-anchor="end" font-size="11" fill="var(--muted)">2</text><line x1="50" x2="740" y1="140.9" y2="140.9" stroke="var(--muted)" stroke-dasharray="3 3"/><text x="98.2" y="265" text-anchor="middle" font-size="11" fill="var(--muted)">-3</text><text x="218.4" y="265" text-anchor="middle" font-size="11" fill="var(--muted)">-2</text><text x="338.5" y="265" text-anchor="middle" font-size="11" fill="var(--muted)">-1</text><text x="458.7" y="265" text-anchor="middle" font-size="11" fill="var(--muted)">0</text><text x="578.9" y="265" text-anchor="middle" font-size="11" fill="var(--muted)">1</text><text x="699.0" y="265" text-anchor="middle" font-size="11" fill="var(--muted)">2</text><circle cx="326.4" cy="192.9" r="4.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="387.4" cy="132.5" r="4.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="532.6" cy="188.2" r="4.5" fill="var(--ink)"/><circle cx="258.2" cy="40.9" r="4.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="143.7" cy="69.1" r="4.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="181.7" cy="141.2" r="4.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="703.9" cy="180.3" r="4.5" fill="var(--ink)"/><circle cx="547.4" cy="182.6" r="4.5" fill="var(--ink)"/><rect x="503.8" y="185.7" width="9" height="9" fill="var(--muted)"/><circle cx="542.0" cy="149.1" r="4.5" fill="var(--ink)"/><circle cx="571.0" cy="131.2" r="4.5" fill="var(--ink)"/><circle cx="349.1" cy="117.5" r="4.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="488.6" cy="134.0" r="4.5" fill="var(--ink)"/><circle cx="509.4" cy="127.1" r="4.5" fill="var(--ink)"/><circle cx="462.1" cy="137.5" r="4.5" fill="var(--ink)"/><circle cx="444.3" cy="150.6" r="4.5" fill="var(--ink)"/><circle cx="472.3" cy="186.1" r="4.5" fill="var(--ink)"/><circle cx="606.4" cy="195.6" r="4.5" fill="var(--ink)"/><circle cx="609.4" cy="210.3" r="4.5" fill="var(--ink)"/><circle cx="613.9" cy="153.3" r="4.5" fill="var(--ink)"/><circle cx="348.3" cy="48.7" r="4.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="476.2" cy="174.0" r="4.5" fill="var(--ink)"/><circle cx="86.1" cy="48.7" r="4.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="468.4" cy="101.4" r="4.5" fill="var(--ink)"/><circle cx="556.7" cy="193.8" r="4.5" fill="var(--ink)"/><circle cx="389.5" cy="143.6" r="4.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="553.5" cy="156.3" r="4.5" fill="var(--ink)"/><circle cx="703.1" cy="181.1" r="4.5" fill="var(--ink)"/><circle cx="100.6" cy="179.3" r="4.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="608.8" cy="157.2" r="4.5" fill="var(--ink)"/><circle cx="319.1" cy="74.6" r="4.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="577.8" cy="30.4" r="4.5" fill="var(--ink)"/><circle cx="691.0" cy="152.1" r="4.5" fill="var(--ink)"/><text x="395.0" y="282" text-anchor="middle" font-size="11.5" fill="var(--muted)">PC1: overall exceedance of BOD, COD, chromium and TSS limits (higher = more polluted) →</text><text x="12" y="132.0" text-anchor="middle" font-size="11.5" fill="var(--muted)" transform="rotate(-90 12 132.0)">expert score ÷ area mean (lower = worse)</text><circle cx="70.0" cy="294.0" r="4.5" fill="var(--ink)"/><text x="80" y="298" font-size="11.5">group 1: higher exceedance (21)</text><circle cx="300.0" cy="294.0" r="4.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="310" y="298" font-size="11.5">group 2: lower exceedance (11)</text><rect x="525.5" y="289.5" width="9" height="9" fill="var(--muted)"/><text x="540" y="298" font-size="11.5">steel plant, pH 11 (1)</text></svg>
     </figure>
 
-    <h4 id="results-5"><span>5.5</span>Mass balance of the drains</h4>
+    <h3 id="results-5"><span>5.5</span>Mass balance of the drains</h3>
     <p>I summed plant loads (concentration × flow) for each receiving drain and compared them with the drain's own load in the same sampling round (<code>method_c_measured_criteria.ipynb</code>, section 7). Chromium marks tannery effluent. BOD and COD also carry town sewage.</p>
     <div class="tbl"><table>
       <caption><b>Table R4.</b> Plants versus drains, kg/day, 2012, per sampling round. Plants = sources with a known flow and a result in that round.</caption>
@@ -372,7 +372,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
     </table></div>
     <p>The ratios do not agree between rounds: in May one Loni plant alone gives more chromium than the drain carries, in November the plants give 39%. Plant and drain samples were taken on different days, flows are estimates, and the plants sampled differ between rounds. So the remainder cannot be assigned to unsampled units or dumping. By 2016 the City Jail drain carried four times the 2012 flow and 192 kg/day of chromium, five to fourteen times the 2012 values. The 2016 survey therefore shows changed conditions, not a test of the 2012 loads. The river criteria (C6, C7) rank the sampled plants against each other, but they do not cover the whole load.</p>
 
-    <h4 id="results-6"><span>5.6</span>Groundwater</h4>
+    <h3 id="results-6"><span>5.6</span>Groundwater</h3>
     <p>In a leave-one-locality-out test, no model predicted contamination in wells better than the mean. C8 and C9 therefore stay neutral. I have coordinates for 27 wells. TDS, fluoride, Cr(VI) and conductivity do not fall with distance to the nearest industrial area (Spearman ρ between −0.18 and 0.51). The only significant value, for TDS, has the wrong sign. The test is weak: 17 report wells share 11 village points, so it cannot rule out a gradient.</p>
     </section>
 
@@ -382,7 +382,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
     <p>I order these by how much each item could change the conclusions.</p>
 
     <div class="open">
-      <h4 id="open-2"><span>6.2</span>Panel size versus pollution · <i>analysed</i></h4>
+      <h3 id="open-2"><span>6.2</span>Panel size versus pollution · <i>analysed</i></h3>
       <dl>
         <dt>What</dt><dd>Different sources were tested for different numbers of parameters, from 1 to 17. Drains and treatment plants got the full panel; most plants got 1 to 4. Criteria that count failures (C3, C4) or add up excess (C10) grow with the panel.</dd>
         <dt>Why it matters</dt><dd>A source can look worse just because more was measured. When the counts are taken per tested parameter, agreement falls from 0.74 to 0.17. The experts read the same tables, so their ranking may carry the same effect. Any ranking used for regulation must compare like with like.</dd>
@@ -391,7 +391,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
       </dl>
     </div>
     <div class="open">
-      <h4 id="open-3"><span>6.3</span>Unconfirmed source assignments</h4>
+      <h3 id="open-3"><span>6.3</span>Unconfirmed source assignments</h3>
       <dl>
         <dt>What</dt><dd>The paper labels sources S1–S9 in each area but does not list the Magarwara stations. 11 of the 15 Magarwara sources were matched to the report's stations by order only.</dd>
         <dt>Why it matters</dt><dd>One third of the labels rest on those matches. A wrong match pairs the measurements of one plant with the expert score of another, which lowers or raises agreement for the wrong reason.</dd>
@@ -399,7 +399,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
       </dl>
     </div>
     <div class="open">
-      <h4 id="open-4"><span>6.4</span>Value choices still open</h4>
+      <h3 id="open-4"><span>6.4</span>Value choices still open</h3>
       <dl>
         <dt>What</dt><dd>The mapping of industry type to the effluent scale (C5), the toxicity factors in C10 and the pH range are placeholders.</dd>
         <dt>Why it matters</dt><dd>These are judgments, not measurements, and they change the ranking. A method that claims "no expert input" must state them openly. Regulators or domain experts must agree them once.</dd>
@@ -407,7 +407,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
       </dl>
     </div>
     <div class="open">
-      <h4 id="open-5"><span>6.5</span>Groundwater per source</h4>
+      <h3 id="open-5"><span>6.5</span>Groundwater per source</h3>
       <dl>
         <dt>What</dt><dd>Two of the ten criteria (C8, C9) concern groundwater. No open source gives the locations of most plants. Well pollution shows no gradient with distance from the industrial areas.</dd>
         <dt>Why it matters</dt><dd>Without them the ranking covers effluent and river impact only. Groundwater is a likely exposure route for people near tanneries (chromium).</dd>
@@ -415,7 +415,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
       </dl>
     </div>
     <div class="open">
-      <h4 id="open-6"><span>6.6</span>Drain mass balance · <i>analysed</i></h4>
+      <h3 id="open-6"><span>6.6</span>Drain mass balance · <i>analysed</i></h3>
       <dl>
         <dt>What</dt><dd>The 2016 joint survey gives flow, chemistry and metals at the Loni and City Jail drains.</dd>
         <dt>Why it matters</dt><dd>That makes a mass-balance check possible. Sum the plant loads computed for C6/C7, then ask whether they match what the drains carry to the Ganga.</dd>
@@ -424,7 +424,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
       </dl>
     </div>
     <div class="open">
-      <h4 id="open-7"><span>6.7</span>No independent test of "impact"</h4>
+      <h3 id="open-7"><span>6.7</span>No independent test of "impact"</h3>
       <dl>
         <dt>What</dt><dd>Every result measures agreement with three experts. There is no measured outcome (river change, health data) per source to test against.</dd>
         <dt>Why it matters</dt><dd>A ranking that matches the experts can still be wrong in the same way they were. Only an independent outcome can show which ranking is right.</dd>
@@ -441,7 +441,6 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
       <li id="r3">Central Pollution Control Board. Pollution assessment: River Ganga (2013), <a href="https://cpcb.gov.in/wqm/pollution-assessment-ganga-2013.pdf">pdf</a>; identified-drains monitoring reports, 2018–2023.</li>
       <li id="r4">Dwivedi, A. K., Vankar, P. S. (2014). Source identification study of heavy metal contamination in the industrial hub of Unnao, India. <i>Environmental Monitoring and Assessment</i> 186, 3531–3539. <a href="https://doi.org/10.1007/s10661-014-3636-6">doi:10.1007/s10661-014-3636-6</a></li>
       <li id="r5">UPJN, UPPCB, CPCB (2017). Assessment of pollution of drains carrying sewage / industrial effluent joining River Ganga and its tributaries. <a href="https://cpcb.gov.in/ngrba/Final_Approved_Drain_Report_27.03.2017.pdf">pdf</a></li>
-      <li id="r6">Central Water Commission (2014). Status of trace and toxic metals in Indian rivers. <a href="https://cwc.gov.in/sites/default/files/trace-toxic-report-25-june-2014.pdf">pdf</a></li>
     </ol>
   </section>
 
