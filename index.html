@@ -248,15 +248,15 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
     <p>Every method starts with one row per source. The paper does not use or give actual formulas for its criteria; its experts rated them by judgment. So the formulas in Table M1 are the ones I inferred and came up with myself, based on my own research. They are computed from the lab data (<code>wqml.summarise</code>).</p>
     <div class="tbl"><table>
       <caption><b>Table M1.</b> How each criterion is computed. Criteria are ranked within each area and combined; a lower final score means more polluting, as in the paper's Table 10.</caption>
-      <thead><tr><th>Criterion</th><th>Formula</th><th>Worse when</th></tr></thead>
+      <thead><tr><th>Criterion</th><th>Meaning</th><th>Formula</th><th>Worse when</th></tr></thead>
       <tbody>
-        <tr><td>C1</td><td><i>Q̄</i> (mean recorded flow, MLD)</td><td>higher</td></tr>
-        <tr><td>C2</td><td>mean<sub><i>p</i></sub> (<i>I<sub>p</sub></i> − <i>O<sub>p</sub></i>) / <i>I<sub>p</sub></i></td><td>lower</td></tr>
-        <tr><td>C3 / C4</td><td>(1/|<i>E</i>|) Σ<sub><i>e</i>∈<i>E</i></sub> Σ<sub><i>p</i>∈<i>P<sub>e</sub></i></sub> 𝟙[<i>O<sub>p,e</sub></i> &gt; <i>L<sub>p</sub></i>]</td><td>higher</td></tr>
-        <tr><td>C5</td><td>class(industry type) ∈ {1, 3, 5, 7, 9}</td><td>lower</td></tr>
-        <tr><td>C6 / C7</td><td>B: mean<sub><i>p</i></sub> rank<sub><i>p</i></sub>(<i>D<sub>p</sub></i> − <i>U<sub>p</sub></i>)<br>C: Σ<sub><i>p</i></sub> (<i>O<sub>p</sub></i> / <i>L<sub>p</sub></i>) · <i>t<sub>p</sub></i> · <i>Q</i></td><td>higher</td></tr>
-        <tr><td>C8 / C9</td><td>C: <i>ĝ</i>(log(1 + Λ<sub>loc</sub>), depth, season, survey); neutral, since <i>ĝ</i> did not beat the mean</td><td>higher</td></tr>
-        <tr><td>C10</td><td>(1/|<i>E</i>|) Σ<sub><i>e</i>∈<i>E</i></sub> Σ<sub><i>p</i>∈<i>P<sub>e</sub></i></sub> <i>t<sub>p</sub></i> · max(<i>O<sub>p,e</sub></i> / <i>L<sub>p</sub></i> − 1, 0)</td><td>higher</td></tr>
+        <tr><td>C1</td><td>Effluent discharge</td><td><i>Q̄</i> (mean recorded flow, MLD)</td><td>higher</td></tr>
+        <tr><td>C2</td><td>Efficiency of the effluent treatment plant</td><td>mean<sub><i>p</i></sub> (<i>I<sub>p</sub></i> − <i>O<sub>p</sub></i>) / <i>I<sub>p</sub></i></td><td>lower</td></tr>
+        <tr><td>C3 / C4</td><td>Number of critical parameters, pre- / post-monsoon</td><td>(1/|<i>E</i>|) Σ<sub><i>e</i>∈<i>E</i></sub> Σ<sub><i>p</i>∈<i>P<sub>e</sub></i></sub> 𝟙[<i>O<sub>p,e</sub></i> &gt; <i>L<sub>p</sub></i>]</td><td>higher</td></tr>
+        <tr><td>C5</td><td>Type of effluent</td><td>class(industry type) ∈ {1, 3, 5, 7, 9}</td><td>lower</td></tr>
+        <tr><td>C6 / C7</td><td>Impact on the river Ganga, pre- / post-monsoon</td><td>B: mean<sub><i>p</i></sub> rank<sub><i>p</i></sub>(<i>D<sub>p</sub></i> − <i>U<sub>p</sub></i>)<br>C: Σ<sub><i>p</i></sub> (<i>O<sub>p</sub></i> / <i>L<sub>p</sub></i>) · <i>t<sub>p</sub></i> · <i>Q</i></td><td>higher</td></tr>
+        <tr><td>C8 / C9</td><td>Impact on groundwater, pre- / post-monsoon</td><td>C: <i>ĝ</i>(log(1 + Λ<sub>loc</sub>), depth, season, survey); neutral, since <i>ĝ</i> did not beat the mean</td><td>higher</td></tr>
+        <tr><td>C10</td><td>Harmful impact on public health</td><td>(1/|<i>E</i>|) Σ<sub><i>e</i>∈<i>E</i></sub> Σ<sub><i>p</i>∈<i>P<sub>e</sub></i></sub> <i>t<sub>p</sub></i> · max(<i>O<sub>p,e</sub></i> / <i>L<sub>p</sub></i> − 1, 0)</td><td>higher</td></tr>
       </tbody>
     </table></div>
     <p class="side">Notation, for one source: <i>p</i> = pollutant; <i>e</i> = one sampling round; <i>E</i> = its rounds (pre-monsoon for C3/C6, post-monsoon for C4/C7, all for C10); <i>P<sub>e</sub></i> = pollutants tested in round <i>e</i>; <i>I<sub>p</sub></i>, <i>O<sub>p</sub></i> = inlet and outlet concentration; <i>L<sub>p</sub></i> = limit printed in the report (CPCB where none); <i>Q</i> = discharge flow (MLD); <i>t<sub>p</sub></i> = toxicity factor (3 for Cr, As, Pb, Cd; 2 for F, Ni; 1 for others); 𝟙[·] = 1 if true, else 0; <i>U<sub>p</sub></i>, <i>D<sub>p</sub></i> = upstream and downstream concentration; rank<sub><i>p</i></sub> = percentile among sources for that pollutant; Λ<sub>loc</sub> = summed C6/C7 load of the plants in the source's locality; <i>ĝ</i> = groundwater model. For pH, a result counts as over the limit when it is outside 5.5–9.0; not detected counts as a pass. C2 leaves out pH. C5 is a placeholder class I assigned.</p>
