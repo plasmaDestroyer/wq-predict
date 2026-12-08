@@ -96,6 +96,7 @@ figure { margin: 22px 0 8px; }
 .axis { display: grid; grid-template-columns: 200px 1fr 44px; gap: 12px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--ink); margin-top: 4px; padding-top: 2px; }
 .axis div { position: relative; height: 16px; }
 .svgfig svg { width: 100%; height: auto; display: block; overflow: visible; } .svgfig svg text { fill: var(--ink); font-family: var(--serif); } .svgfig svg text[fill] { fill: var(--muted); }
+.side { font-size: 14px; color: var(--muted); margin-top: -8px; }
 .axis span { position: absolute; transform: translateX(-50%); font-variant-numeric: lining-nums; }
 .tip { position: fixed; z-index: 9; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 13px; line-height: 1.4; padding: 6px 9px; max-width: 260px; opacity: 0; }
 [hidden] { display: none !important; }
@@ -194,7 +195,8 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
       </tbody>
     </table></div>
     <h4 id="paper-3"><span>2.3</span>Reproduction</h4>
-    <p>All 33 final scores of the paper's Table 10 follow from its printed weights to within 0.001; the weights add up to 1.08, not 1. The fuzzy weights of Table 8 follow from Table 7. Only the ratings of one criterion in one area (C3, Site-2) are printed; the other source ratings are not published, so the full fuzzy calculation cannot be repeated.</p>
+    <p>All 33 final scores of the paper's Table 10 follow from its printed weights to within 0.001; the weights add up to 1.08, not 1. The fuzzy weights of Table 8 follow from Table 7.</p>
+    <p class="side">Side note: the paper prints the experts' source ratings for only one criterion in one area (C3, Site-2), so the fuzzy step itself cannot be re-run.</p>
     <h4 id="paper-4"><span>2.4</span>What this work replaces</h4>
     <p>The expert <i>rating of each source</i> (the performance part of step 1). The paper's criteria and the within-area ranking are kept, so the results can be compared one to one.</p>
   </section>
@@ -247,7 +249,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
     <h3 id="methods-1"><span>4.1</span>Criteria from measurements</h3>
     <p>Every method starts with one row per source. The paper's criteria are computed from the lab data (<code>wqml.summarise</code>).</p>
     <div class="tbl"><table>
-      <caption><b>Table M1.</b> How each criterion is computed.</caption>
+      <caption><b>Table M1.</b> How each criterion is computed. Criteria are ranked within each area and combined; a lower final score means more polluting, as in the paper's Table 10.</caption>
       <thead><tr><th>Criterion</th><th>Computed as</th><th>Worse when</th></tr></thead>
       <tbody>
         <tr><td>C1</td><td>Mean discharge flow (MLD)</td><td>higher</td></tr>
@@ -256,7 +258,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
         <tr><td>C5</td><td>Industry type mapped to the paper's 1–9 effluent scale (placeholder)</td><td>lower</td></tr>
         <tr><td>C6 / C7</td><td>Downstream − upstream (B); limit-weighted load = Σ concentration / limit × toxicity × flow (C)</td><td>higher</td></tr>
         <tr><td>C8 / C9</td><td>Groundwater model per locality (C); neutral, no signal</td><td>higher</td></tr>
-        <tr><td>C10</td><td>Σ toxicity × amount over the limit, per sampling round</td><td>higher</td></tr>
+        <tr><td>C10</td><td>Σ (outlet ÷ limit − 1) × toxicity, over-limit part only, per sampling round; toxicity ×3 Cr, As, Pb, Cd; ×2 F, Ni; ×1 others</td><td>higher</td></tr>
       </tbody>
     </table></div>
 
